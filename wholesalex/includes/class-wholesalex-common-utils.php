@@ -495,7 +495,9 @@ class WholesaleX_CommonUtils {
 				$field['columnPosition'] = 'left';
 				$field['parent']         = 'legacy_field_' . $index;
 				$field['label']          = $field['title'];
-				$field['status']         = true;
+				$field['status']         = 'user_confirm_password' === ( $field['name'] ?? '' ) && 'password' === ( $field['type'] ?? '' )
+					? ( $field['status'] ?? $field['enableForRegistration'] ?? true )
+					: true;
 				unset( $field['title'] );
 				$field['migratedFromOldBuilder']      = true;
 				$default_form['registrationFields'][] =
@@ -585,7 +587,82 @@ class WholesaleX_CommonUtils {
 		if ( $removed ) {
 			$form_data['registrationFields'] = array_values( $form_data['registrationFields'] );
 		}
+		$form_data['registrationFields'] = self::normalize_legacy_password_confirmation( $form_data['registrationFields'] );
 		return $form_data;
+	}
+
+	/**
+	 * Map the old builder's Confirm Password field to the current account field.
+	 * Prefer an active field, with the current field taking precedence when both are active.
+	 *
+	 * @param array $rows Trusted registration rows from storage.
+	 * @return array
+	 */
+	private static function normalize_legacy_password_confirmation( array $rows ) {
+		$confirmations  = array();
+		$has_legacy     = false;
+		$preferred      = null;
+		$preferred_rank = -1;
+		foreach ( $rows as $row_index => $row ) {
+			if ( ! is_array( $row['columns'] ?? null ) ) {
+				continue;
+			}
+			foreach ( $row['columns'] as $column_index => $field ) {
+				if ( 'password' !== ( $field['type'] ?? '' ) ) {
+					continue;
+				}
+				$name       = $field['name'] ?? '';
+				$is_current = 'user_confirm_pass' === $name && empty( $field['custom_field'] );
+				$is_legacy  = 'user_confirm_password' === $name && ( empty( $field['custom_field'] ) || ! empty( $field['migratedFromOldBuilder'] ) );
+				if ( ! $is_current && ! $is_legacy ) {
+					continue;
+				}
+				$confirmations[ $row_index ][] = $column_index;
+				$has_legacy                    = $has_legacy || $is_legacy;
+				$active                        = $field['status'] ?? ( $is_legacy && ( $field['enableForRegistration'] ?? true ) );
+				// Active fields take precedence. Within each state, prefer the current name.
+				$rank = ( $active ? 2 : 0 ) + ( $is_current ? 1 : 0 );
+				if ( $rank > $preferred_rank ) {
+					$preferred      = array( $row_index, $column_index );
+					$preferred_rank = $rank;
+				}
+			}
+		}
+		if ( ! $has_legacy ) {
+			return $rows;
+		}
+
+		$row_count = count( $rows );
+		foreach ( $confirmations as $row_index => $columns ) {
+			$row = $rows[ $row_index ];
+			foreach ( $columns as $column_index ) {
+				if ( array( $row_index, $column_index ) !== $preferred ) {
+					unset( $row['columns'][ $column_index ] );
+					continue;
+				}
+				$field = $row['columns'][ $column_index ];
+				if ( 'user_confirm_password' === $field['name'] ) {
+					$field['name']                   = 'user_confirm_pass';
+					$field['custom_field']           = false;
+					$field['label']                  = $field['label'] ?? $field['title'] ?? 'Confirm Password';
+					$field['status']                 = $field['status'] ?? $field['enableForRegistration'] ?? true;
+					$row['columns'][ $column_index ] = $field;
+				}
+			}
+			if ( empty( $row['columns'] ) && ! array_diff( array_keys( $row ), Registration_Provider::standard_row_keys() ) ) {
+				unset( $rows[ $row_index ] );
+				continue;
+			}
+			if ( count( $row['columns'] ) < count( $rows[ $row_index ]['columns'] ) ) {
+				$row['columns']       = array_values( $row['columns'] );
+				$row['isMultiColumn'] = count( $row['columns'] ) > 1;
+				if ( 1 === count( $row['columns'] ) ) {
+					$row['columns'][0]['columnPosition'] = 'left';
+				}
+			}
+			$rows[ $row_index ] = $row;
+		}
+		return count( $rows ) === $row_count ? $rows : array_values( $rows );
 	}
 
 	/**

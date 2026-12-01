@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 3.2.3 – 1 December 2026 =
+* Fix: Preserved legacy Confirm Password fields and their submissions in registration forms.
+* Fix: Removed duplicate minimum quantity notices from the cart.
+* Improvement: Clarified external service disclosures in the plugin readme.
+
 = 3.2.2 – 25 November 2026 =
 * New: Added a video tutorial to the MCP Tools page.
 * Improvement: Listed applicable wholesale pricing rules and their applied status in the editor preview.

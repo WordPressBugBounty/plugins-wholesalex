@@ -367,6 +367,9 @@ class WHOLESALEX_Shortcodes {
 			<div class="<?php echo esc_attr( $row_class ); ?>">
 				<?php
 				foreach ( $columns as $field ) {
+					if ( 'user_confirm_pass' === ( $field['name'] ?? '' ) && 'password' === ( $field['type'] ?? '' ) && isset( $field['status'] ) && ! $field['status'] ) {
+						continue;
+					}
 					$exclude = $this->check_depends( $field );
 					if ( $is_role_wise ) {
 						$exclude_roles = explode( ' ', $exclude );
@@ -886,59 +889,25 @@ class WHOLESALEX_Shortcodes {
 						}
 					}
 
-					const checkConfirmPassword = ()=>{
-						wrapper.find("#user_confirm_pass").prop('required',true);
-						let confirmPassword = wrapper.find("#user_confirm_pass").val();
-						let password = wrapper.find("#reg_password").val(); //woocommerce password
-						let whxFormPassword = wrapper.find("#user_pass").val();
+					const checkConfirmPassword = () => {
+						const selector = 'input[type="password"][name="user_confirm_pass"], input[type="password"][name="user_confirm_password"]';
+						wrapper.find(selector).each(function () {
+							const confirmation = $(this);
+							const form = confirmation.closest('form');
+							const column = confirmation.closest('.wsx-field');
+							const role = form.find('[name="wholesalex_registration_role"]').val();
+							const excludedRoles = (column.attr('data-wsx-exclude') || '').trim().split(/\s+/).filter(Boolean);
+							const excluded = excludedRoles.length > 0 && (!role || excludedRoles.includes(role));
+							const password = form.find('input[type="password"][name="user_pass"], input[type="password"][name="password"]').first().val() || '';
+							const configuredRequired = column.hasClass('wsx-field-required') || confirmation.hasClass('wsx-field-required');
+							const mismatch = !excluded && confirmation.val() !== '' && confirmation.val() !== password;
+							const message = mismatch ? <?php echo wp_json_encode( __( 'Password and Confirm password does not match!', 'wholesalex' ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON_HEX flags keep the message safe in the inline script. ?> : '';
 
-						if(password && password.length) {
-							wrapper.find('.woocommerce-form-register__submit').prop('disabled',true); // Disable Register button
-						}
-
-						if(whxFormPassword && whxFormPassword.length) {
-							wrapper.find('.wsx-register-btn').prop('disabled',true); // Disable Register button
-						}
-
-
-						if(!confirmPassword) {
-							confirmPassword = wrapper.find("#user_confirm_password").val();
-						}
-
-
-						if( confirmPassword ) {
-							// For WC
-							if( confirmPassword!==password) {
-								wrapper.find(".whx-field-error.user_confirm_pass").empty();
-								wrapper.find(".whx-field-error.user_confirm_pass").append("Password and Confirm Password Does not match!");
-							} else {
-								wrapper.find(".whx-field-error.user_confirm_pass").empty();
-								wrapper.find('.woocommerce-form-register__submit').prop('disabled',false);
-							}
-
-							// For WholesaleX Form
-							if(confirmPassword !=whxFormPassword) {
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_confirm_pass`).empty();
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_pass`).empty();
-
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_confirm_password`).empty();
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_pass`).empty();
-
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_confirm_pass`).append('Password and Confirm Password Does not match!');
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_confirm_password`).append('Password and Confirm Password Does not match!');
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_pass`).append('Password and Confirm Password Does not match!');
-
-							} else {
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_confirm_pass`).empty();
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_pass`).empty();
-								wrapper.find(`.wholesalex-registration-form .wsx-form-field-warning-message.user_confirm_password`).empty();
-								wrapper.find('.wsx-register-btn').prop('disabled',false); // Disable Register button
-
-							}
-						} else {
-							wrapper.find('.wsx-register-btn').prop('disabled',false); // Disable Register button
-						}
-					}
+							confirmation.prop('disabled', excluded).prop('required', !excluded && (configuredRequired || password !== ''));
+							this.setCustomValidity(message);
+							column.find('.wsx-form-field-warning-message, .whx-field-error').text(message);
+						});
+					};
 
 					const checkConfirmEmail = ()=>{
 
@@ -1298,10 +1267,10 @@ class WHOLESALEX_Shortcodes {
 					handleHiddenRow();
 
 					wrapper.find('.wsx-field input, .wsx-field textarea, .wsx-field select').on('change input',function(e){
-						checkConfirmPassword();
 						checkConfirmEmail();
 						controlRegistrationForm();
 						wrapper.trigger('wholesalex:field-change');
+						checkConfirmPassword();
 						checkRequiredField();
 						handleHiddenRow();
 					});

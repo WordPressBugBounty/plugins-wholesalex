@@ -4,7 +4,7 @@ Tags: b2b, wholesale prices, wholesale pricing, woocommerce wholesale, woocommer
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -200,35 +200,11 @@ WholesaleX is distributed under GPLv3. LICENSE.txt contains the plugin license a
 
 == External services ==
 
-= Google reCAPTCHA =
-
-When enabled with site and secret keys, reCAPTCHA v2/v3 loads on supported registration, login and conversation forms. Google receives the site key, IP address, browser/device details and site origin, and may use cookies. Verification sends the secret key and response token to [Google](https://www.google.com/recaptcha/api/siteverify). Disclose reCAPTCHA in your store's privacy policy.
-
-[Google Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
-
-= Optional YouTube Tutorials =
-
-YouTube loads only when you open an admin tutorial. YouTube/Google may receive your IP address, browser/device details, site origin and video ID, and use cookies. WholesaleX sends no customer records.
-
-[WPXPO video credit](https://www.youtube.com/@wpxpo) | [Original Overview tutorial](https://www.youtube.com/watch?v=ZbQLY21-cMA) | [YouTube Terms](https://www.youtube.com/t/terms) | [Google Privacy](https://policies.google.com/privacy)
-
-= AI Assistants You Connect (MCP) =
-
-The AI tools are off until an administrator turns them on. When you connect an assistant, it requests data through your site's MCP endpoint with the OAuth sign-in you approved or your application password, and the AI provider you chose receives what the assistant reads, such as rule names, product names, customer display names, WholesaleX settings and email template text, including the addresses that receive store notifications. Customer email addresses, passwords and secret keys are not returned. Review your AI provider's terms and privacy policy, and disconnect it in WholesaleX > MCP Tools or revoke its application password in Users > Profile.
-
-[Google Terms](https://policies.google.com/terms) | [Google Privacy](https://policies.google.com/privacy) also apply when you connect Gemini.
-
-= AI App Sign-in (OAuth) =
-
-After an administrator enables the AI tools, OAuth sign-in and client authentication requests may download an app's public sign-in details (its OAuth client metadata document), for example https://chatgpt.com/oauth/client.json or https://claude.ai/oauth/mcp-oauth-client-metadata, to confirm the app's name and return address. This validation can happen before WordPress login or connection approval; reading store data still requires an approved administrator connection. The metadata request contains no store or customer records; the provider receives your server's IP address and WordPress's standard user agent, which contains the WordPress version and your site address. Only chatgpt.com, chat.openai.com, claude.ai, claude.com and vscode.dev are contacted, plus any host a developer adds with the `wholesalex_mcp_oauth_trusted_hosts` filter. Successful results are cached for an hour.
-
-[OpenAI Terms](https://openai.com/policies/terms-of-use) | [OpenAI Privacy](https://openai.com/policies/privacy-policy) | [Anthropic Terms](https://www.anthropic.com/legal/consumer-terms) | [Anthropic Privacy](https://www.anthropic.com/legal/privacy) | [Microsoft Terms](https://www.microsoft.com/legal/terms-of-use) | [Microsoft Privacy](https://privacy.microsoft.com/privacystatement)
-
-= WordPress.org Plugin Installation =
-
-Installing a directory integration through Addons, or the MCP Adapter plugin from WholesaleX > MCP Tools, requires administrator action and WordPress permissions. WordPress contacts `api.wordpress.org` and `downloads.wordpress.org`, sharing the plugin slug, server IP, user agent and HTTP metadata. These requests send no customer records, passwords or license keys.
-
-[WordPress.org](https://wordpress.org/plugins/) | [Privacy](https://wordpress.org/about/privacy/)
+* **Google reCAPTCHA.** When enabled, registration, login and conversation forms send Google the site key, IP, device details and origin and may use cookies. Verification sends the secret key and response token. [Privacy](https://policies.google.com/privacy)
+* **[WPXPO YouTube tutorials](https://www.youtube.com/@wpxpo).** Opening an admin tutorial sends YouTube the video ID, IP, device details and origin and may set cookies. [Original Overview video](https://www.youtube.com/watch?v=ZbQLY21-cMA) | [Privacy](https://policies.google.com/privacy)
+* **AI assistants (MCP).** When you enable MCP and authorize an assistant, its provider can receive rule and product names, customer display names, settings, email templates and notification addresses. Your provider's privacy policy applies, including [Google's for Gemini](https://policies.google.com/privacy).
+* **AI app sign-in.** With MCP enabled, OAuth may fetch public app details before login or approval. The trusted app host receives the server IP, WordPress version and site URL. Privacy policies: [OpenAI](https://openai.com/policies/privacy-policy), [Anthropic](https://www.anthropic.com/legal/privacy), [Microsoft](https://privacy.microsoft.com/privacystatement), or the policy of a developer-added host.
+* **WordPress.org.** Installing an integration from Addons or the MCP Adapter from MCP Tools sends the plugin slug, server IP and WordPress request headers to retrieve the package. [Privacy](https://wordpress.org/about/privacy/)
 
 == Installation ==
 
@@ -328,6 +304,11 @@ Yes. WholesaleX provides four MCP access levels: Off, Read Only, Read and Write 
 4. Registration Form Builder
 
 == Changelog ==
+
+= 3.2.3 – 1 December 2026 =
+* Fix: Preserved legacy Confirm Password fields and their submissions in registration forms. 
+* Fix: Removed duplicate minimum quantity notices from the cart.
+* Improvement: Clarified external service disclosures in the plugin readme.
 
 = 3.2.2 – 25 November 2026 =
 * New: Added a video tutorial to the MCP Tools page.

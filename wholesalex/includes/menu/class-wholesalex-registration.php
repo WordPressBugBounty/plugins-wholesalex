@@ -348,11 +348,19 @@ class WHOLESALEX_Registration {
 				'data'    => array( 'form_data' => $form_data ),
 			);
 		} elseif ( 'get' === $type ) {
+			$form_data = get_option( Registration_Form_Service::OPTION );
+			$saved     = is_string( $form_data ) ? json_decode( $form_data, true ) : null;
+			if ( is_array( $saved ) ) {
+				$normalized = WholesaleX_CommonUtils::normalize_migrated_registration_fields( $saved );
+				if ( $normalized !== $saved ) {
+					$form_data = wp_json_encode( $normalized );
+				}
+			}
 			return array(
 				'success' => true,
 				'data'    => array(
 					'roles'     => wholesalex()->get_roles( 'store_mode_roles_option' ),
-					'form_data' => get_option( 'wholesalex_registration_form' ),
+					'form_data' => $form_data,
 				),
 			);
 		}
@@ -910,7 +918,7 @@ class WHOLESALEX_Registration {
 
 					require_once dirname( __DIR__ ) . '/registration/class-registration-validator.php';
 					// Validate one snapshot; later hooks must not replace validated credentials.
-					$registration_post = wp_unslash( $_POST );
+					$registration_post = Registration_Validator::normalize_legacy_confirmation( wp_unslash( $_POST ), $this->registration_fields, $__registration_role );
 					$validation        = Registration_Validator::validate( $registration_post, $this->registration_fields, $__registration_role );
 					if ( is_wp_error( $validation ) ) {
 						$data['error_messages'] = 'registration_validation' === $validation->get_error_code() ? $validation->get_error_data() : array( 'recaptcha' => $validation->get_error_message() );

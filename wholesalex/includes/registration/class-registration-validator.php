@@ -14,6 +14,31 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Registration_Validator {
 	/**
+	 * Accept the old input name for an active standard confirmation field.
+	 *
+	 * @param array  $post   Unslashed registration values.
+	 * @param array  $fields Active saved registration definitions.
+	 * @param string $role   Authorized registration role.
+	 * @return array
+	 */
+	public static function normalize_legacy_confirmation( array $post, array $fields, $role ) {
+		if ( ! array_key_exists( 'user_confirm_password', $post ) || array_key_exists( 'user_confirm_pass', $post ) ) {
+			return $post;
+		}
+		if ( in_array( 'user_confirm_password', array_column( $fields, 'name' ), true ) ) {
+			return $post;
+		}
+		foreach ( $fields as $field ) {
+			if ( 'user_confirm_pass' === ( $field['name'] ?? '' ) && WholesaleX_CommonUtils::is_standard_registration_field( $field ) && ! self::field_excluded( $field, $role ) ) {
+				$post['user_confirm_pass'] = $post['user_confirm_password'];
+				unset( $post['user_confirm_password'] );
+				break;
+			}
+		}
+		return $post;
+	}
+
+	/**
 	 * Validate trusted standard definitions and the server challenge.
 	 *
 	 * @param array  $post Unslashed submission.
@@ -27,8 +52,7 @@ final class Registration_Validator {
 			if ( ! WholesaleX_CommonUtils::is_standard_registration_field( $field ) ) {
 				continue;
 			}
-			$excluded = isset( $field['excludeRoles'] ) && is_array( $field['excludeRoles'] ) ? array_column( $field['excludeRoles'], 'value' ) : array();
-			if ( in_array( $role, $excluded, true ) ) {
+			if ( self::field_excluded( $field, $role ) ) {
 				continue;
 			}
 			$confirmation = 'user_confirm_email' === $field['name'] || ( 'user_confirm_pass' === $field['name'] && isset( $post['user_pass'] ) && '' !== $post['user_pass'] );
@@ -71,5 +95,17 @@ final class Registration_Validator {
 		}
 		require_once dirname( __DIR__ ) . '/recaptcha/class-recaptcha.php';
 		return Recaptcha::instance()->validate_registration( $post );
+	}
+
+	/**
+	 * Check the saved role exclusions for a registration field.
+	 *
+	 * @param array  $field Saved field definition.
+	 * @param string $role  Authorized registration role.
+	 * @return bool
+	 */
+	private static function field_excluded( $field, $role ) {
+		$excluded = isset( $field['excludeRoles'] ) && is_array( $field['excludeRoles'] ) ? array_column( $field['excludeRoles'], 'value' ) : array();
+		return in_array( $role, $excluded, true );
 	}
 }

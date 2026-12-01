@@ -966,6 +966,11 @@ class Wholesale_Pricing_Rule_Engine {
 	 */
 	private function get_product_price_data( \WC_Product $product, ?int $quantity = null ) {
 		$cache_key = $product->get_id() . ':' . ( null === $quantity ? 'auto' : $quantity );
+		// Quantity previews can supply a temporary context distinct from storefront prices.
+		$context = apply_filters( 'wholesalex_wholesale_pricing_price_cache_context', '', $product );
+		if ( is_string( $context ) && '' !== $context ) {
+			$cache_key .= ':' . $context;
+		}
 
 		if ( isset( $this->price_cache[ $cache_key ] ) ) {
 			return $this->price_cache[ $cache_key ];

@@ -280,19 +280,19 @@ class Rule_Min_Order_Qty {
 
 					$min = $min_data['variation'] ? $min_data['variation'] : $min_data['product'];
 					if ( $min && $cart_item['quantity'] < $min ) {
-						wc_add_notice(
-							apply_filters(
-								'wholesalex_dynamic_rules_min_quantity_error_message',
-								Dynamic_Rules_Condition_Engine::restore_smart_tags(
-									array(
-										'{minimum_qty}'   => $min,
-										'{product_title}' => $product_title,
-									),
-									wholesalex()->get_setting( 'only_minimum_order_qty_promo_text', __( 'You have to add minimun {minimum_qty} quantity', 'wholesalex' ) )
-								)
-							),
-							'error'
+						$message = apply_filters(
+							'wholesalex_dynamic_rules_min_quantity_error_message',
+							Dynamic_Rules_Condition_Engine::restore_smart_tags(
+								array(
+									'{minimum_qty}'   => $min,
+									'{product_title}' => $product_title,
+								),
+								wholesalex()->get_setting( 'only_minimum_order_qty_promo_text', __( 'You have to add minimun {minimum_qty} quantity', 'wholesalex' ) )
+							)
 						);
+						if ( ! wc_has_notice( $message, 'error' ) ) {
+							wc_add_notice( $message, 'error' );
+						}
 					}
 
 					do_action( 'wholesalex_dr_min_max_check_cart_items', true, $data, $cart_item, $product_title );
