@@ -480,7 +480,6 @@ class WHOLESALEX_Users {
 		$orderby               = isset( $orderby_map[ $normalized_sort_field ] ) ? $orderby_map[ $normalized_sort_field ] : 'ID';
 		$order                 = ( 'asc' === strtolower( (string) $sort_direction ) ) ? 'ASC' : 'DESC';
 
-		$user_fields = array( 'ID', 'user_login', 'display_name', 'user_email', 'user_registered' );
 		// One indexed join on meta_key. Separate status and role clauses joined by OR pair
 		// every meta row of each user with every other one, which takes seconds on large stores.
 		// The explicit OR relation keeps WP_User_Query's DISTINCT for users holding both keys.
@@ -553,7 +552,7 @@ class WHOLESALEX_Users {
 
 		$column_value = array();
 
-		foreach ( $users as $key => $user ) {
+		foreach ( $users as $user ) {
 			if ( is_wp_error( User_Operation_Policy::authorize( 'read', get_current_user_id(), $user->ID ) ) ) {
 				--$total_users;
 				continue;

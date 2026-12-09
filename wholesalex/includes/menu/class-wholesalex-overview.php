@@ -28,12 +28,12 @@ class WHOLESALEX_Overview {
 		add_action( 'wholesalex_render_admin_app', array( $this, 'output' ) );
 		add_action( 'rest_api_init', array( $this, 'overview_callback' ) );
 		add_action( 'admin_menu', array( $this, 'go_pro_menu_page' ), 99999 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_menu_icon_style' ) );
 		add_action( 'admin_head', array( $this, 'admin_upgrade_menu_styles' ) );
 		add_action( 'admin_footer', array( $this, 'admin_upgrade_menu_new_tab' ) );
 		add_action( 'admin_head', array( $this, 'admin_menu_active_styles' ) );
 
 		add_filter( 'wholesalex_capability_access', array( $this, 'wholesalex_menus_access' ) );
-		global $wpdb;
 		add_action( 'wp_dashboard_setup', array( $this, 'my_custom_dashboard_widgets' ) );
 		add_action( 'init', array( $this, 'wsx_translations_script_load' ) );
 	}
@@ -407,6 +407,24 @@ class WHOLESALEX_Overview {
 			}() );
 		</script>
 		<?php
+	}
+
+	/**
+	 * Align the bundled sidebar icon with the native WordPress menu icons.
+	 *
+	 * @return void
+	 */
+	public function enqueue_admin_menu_icon_style() {
+		wp_add_inline_style(
+			'admin-menu',
+			'#adminmenu a.menu-top > .wp-menu-image > img[src*="/assets/icons/wholesaleX.svg"] {
+				display: block;
+				width: 20px;
+				height: 20px;
+				margin: 7px auto 0;
+				padding: 0;
+			}'
+		);
 	}
 
 	/**
@@ -894,6 +912,7 @@ class WHOLESALEX_Overview {
 		return array(
 			'whx_dr_fields'        => \WHOLESALEX\WHOLESALEX_Dynamic_Rules::get_dynamic_rules_field(),
 			'whx_dr_rule'          => $rules,
+			'whx_dr_deadline_past' => \WHOLESALEX\Includes\Admin\Notice\Notice::is_dynamic_rules_deadline_passed(),
 			'whx_dr_nonce'         => wp_create_nonce( 'whx-export-dynamic-rules' ),
 			'whx_dr_currency'      => get_woocommerce_currency_symbol(),
 			'currency_pos'         => get_option( 'woocommerce_currency_pos', 'left' ),
@@ -950,6 +969,7 @@ class WHOLESALEX_Overview {
 	 */
 	public static function new_output( $dependency, $asset_handle = 'whx_integration' ) {
 
+		wp_enqueue_script( 'utils' );
 		wp_enqueue_script( 'wp-api-fetch' );
 		wp_enqueue_script( 'wp-components' );
 		wp_enqueue_script( $asset_handle );
@@ -1175,6 +1195,7 @@ class WHOLESALEX_Overview {
 						 */
 						'whx_roles_fields'                 => \WHOLESALEX\WHOLESALEX_Role::get_role_fields(),
 						'whx_roles_data'                   => $__roles,
+						'whx_wowshipping_promotion'        => \WHOLESALEX\WHOLESALEX_Role::get_wowshipping_promotion(),
 						'whx_roles_nonce'                  => wp_create_nonce( 'whx-export-roles' ),
 						'whx_tax_classes'                  => \WHOLESALEX\Dynamic_Rules::get_tax_classes(),
 
@@ -1608,13 +1629,10 @@ class WHOLESALEX_Overview {
 	 * @return array
 	 */
 	public function get_b2b_order_data( $start_date = '', $end_date = '', $period = '' ) {
-		global $wpdb;
-
 		$has_dates = '' !== $start_date || '' !== $end_date;
 		if ( $has_dates && ( ! is_string( $start_date ) || ! is_string( $end_date ) || false === strtotime( $start_date ) || false === strtotime( $end_date ) || strtotime( $start_date ) > strtotime( $end_date ) ) ) {
 			return 0;
 		}
-		$date_query = array();
 
 		$period = $this->determine_period( $start_date, $end_date );
 

@@ -347,7 +347,7 @@ class WHOLESALEX_Role_CSV_Importer extends WHOLESALEX_Role_Importer {
 		$callbacks = array();
 
 		// Figure out the parse function for each column.
-		foreach ( $this->get_mapped_keys() as $index => $heading ) {
+		foreach ( $this->get_mapped_keys() as $heading ) {
 			$callback = 'wc_clean';
 
 			if ( isset( $data_formatting[ $heading ] ) ) {
@@ -458,7 +458,7 @@ class WHOLESALEX_Role_CSV_Importer extends WHOLESALEX_Role_Importer {
 			'skipped'  => array(),
 		);
 
-		foreach ( $this->parsed_data as $parsed_data_key => $parsed_data ) {
+		foreach ( $this->parsed_data as $parsed_data ) {
 			do_action( 'wholesalex_role_import_before_import', $parsed_data );
 
 			$id        = isset( $parsed_data['id'] ) ? $parsed_data['id'] : 0;

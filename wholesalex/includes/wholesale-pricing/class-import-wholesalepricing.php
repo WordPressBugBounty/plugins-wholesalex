@@ -1144,7 +1144,6 @@ class Import_Wholesale_Pricing {
 		}
 
 		if ( isset( $raw['discount_type'] ) && '' !== $raw['discount_type'] ) {
-			$discount_type         = $this->normalize_key( $raw['discount_type'] );
 			$rule['discount_type'] = 'regular';
 		}
 		if ( isset( $raw['regular_amount'] ) && '' !== $raw['regular_amount'] ) {

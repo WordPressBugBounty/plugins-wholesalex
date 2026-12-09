@@ -27,6 +27,7 @@ class WHOLESALEX_Role {
 	public function __construct() {
 		add_action( 'rest_api_init', array( $this, 'delete_selected_role_callback' ) );
 		add_action( 'rest_api_init', array( $this, 'save_role_callback' ) );
+		add_action( 'rest_api_init', array( $this, 'wowshipping_dismiss_route' ) );
 		add_action( 'admin_init', array( $this, 'ensure_default_roles' ), 1 );
 		add_filter( 'option_woocommerce_tax_display_shop', array( $this, 'tax_display' ) );
 		add_filter( 'option_woocommerce_tax_display_cart', array( $this, 'tax_display' ) );
@@ -287,6 +288,34 @@ class WHOLESALEX_Role {
 	}
 
 	/**
+	 * Oldest WowShipping (free) version the integration works with.
+	 */
+	const WOWSHIPPING_MIN_VERSION = '2.0.5';
+
+	/**
+	 * Oldest WowShipping Pro version the Pro integration works with.
+	 */
+	const WOWSHIPPING_PRO_MIN_VERSION = '1.2.5';
+
+	/**
+	 * Whether the active WowShipping is new enough for the integration.
+	 *
+	 * @return bool
+	 */
+	public static function is_wowshipping_compatible(): bool {
+		return defined( 'WTRS_VER' ) && version_compare( WTRS_VER, self::WOWSHIPPING_MIN_VERSION, '>=' );
+	}
+
+	/**
+	 * Whether WowShipping Pro is active but older than the integration needs.
+	 *
+	 * @return bool
+	 */
+	public static function is_wowshipping_pro_outdated(): bool {
+		return defined( 'WTRS_PRO_VER' ) && version_compare( WTRS_PRO_VER, self::WOWSHIPPING_PRO_MIN_VERSION, '<' );
+	}
+
+	/**
 	 * Returns all currently enabled WTRS (WoW Table Rate Shipping) instance IDs
 	 * across every WooCommerce shipping zone including Rest of World.
 	 *
@@ -300,7 +329,7 @@ class WHOLESALEX_Role {
 		}
 
 		$ids = array();
-		if ( ! defined( 'WTRS_VER' ) ) {
+		if ( ! self::is_wowshipping_compatible() ) {
 			return $ids;
 		}
 
@@ -410,6 +439,128 @@ class WHOLESALEX_Role {
 	}
 
 	/**
+	 * User meta key holding the WowShipping cards this admin closed.
+	 */
+	const WOWSHIPPING_DISMISSED_META = 'wholesalex_wowshipping_dismissed';
+
+	/**
+	 * Register the route that remembers a closed WowShipping card.
+	 *
+	 * @return void
+	 */
+	public function wowshipping_dismiss_route() {
+		register_rest_route(
+			'wholesalex/v1',
+			'/wowshipping_dismiss/',
+			array(
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( $this, 'dismiss_wowshipping_card' ),
+					'permission_callback' => function () {
+						return current_user_can( 'manage_options' );
+					},
+					'args'                => array(
+						'card' => array(
+							'required' => true,
+							'type'     => 'string',
+							'enum'     => array( 'install', 'upgrade', 'update' ),
+						),
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Remember that the current admin closed a WowShipping card.
+	 *
+	 * @param \WP_REST_Request $request Request with a validated `card`.
+	 * @return \WP_REST_Response
+	 */
+	public function dismiss_wowshipping_card( \WP_REST_Request $request ) {
+		$user_id   = get_current_user_id();
+		$dismissed = (array) get_user_meta( $user_id, self::WOWSHIPPING_DISMISSED_META, true );
+		$dismissed = array_values( array_unique( array_filter( array_merge( $dismissed, array( $request->get_param( 'card' ) ) ) ) ) );
+		update_user_meta( $user_id, self::WOWSHIPPING_DISMISSED_META, $dismissed );
+		return new \WP_REST_Response( array( 'success' => true ), 200 );
+	}
+
+	/**
+	 * Get the WowShipping card for the role editor, or null when none applies.
+	 *
+	 * The state is computed once per page load. The browser advances
+	 * install → activate → ready itself, so the Pro card only appears
+	 * after a later full load.
+	 *
+	 * @return array|null
+	 */
+	public static function get_wowshipping_promotion() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return null;
+		}
+
+		$slug       = 'wow-table-rate-shipping';
+		$plugin     = $slug . '/' . $slug . '.php';
+		$active     = is_plugin_active( $plugin );
+		$installed  = $active || is_file( WP_PLUGIN_DIR . '/' . $plugin );
+		$dismissed  = (array) get_user_meta( get_current_user_id(), self::WOWSHIPPING_DISMISSED_META, true );
+		// Cross-promotion stays on for WholesaleX Pro sites; only white label hides it.
+		$promotions = 'yes' !== apply_filters( 'wholesalex_menu_branding_mode', 'no' );
+		$licensed   = $active && (bool) apply_filters( 'wtrs_supports_role_rules', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Provided by WowShipping Pro.
+		// The integration needs WowShipping 2.0.5+ and, for Pro features, WowShipping Pro 1.2.5+.
+		$outdated = $active && ( ! self::is_wowshipping_compatible() || self::is_wowshipping_pro_outdated() );
+
+		if ( $outdated ) {
+			$state = current_user_can( 'update_plugins' ) ? 'update' : '';
+		} elseif ( $licensed ) {
+			$state = 'licensed';
+		} elseif ( $active ) {
+			$state = 'upgrade';
+		} elseif ( $installed ) {
+			$state = current_user_can( 'activate_plugin', $plugin ) ? 'activate' : '';
+		} else {
+			$state = current_user_can( 'install_plugins' ) ? 'install' : '';
+		}
+
+		$is_promotion = in_array( $state, array( 'install', 'activate', 'upgrade' ), true );
+		$card         = in_array( $state, array( 'upgrade', 'update' ), true ) ? $state : 'install';
+		if (
+			'' === $state
+			|| ( $is_promotion && ! $promotions )
+			|| ( 'licensed' !== $state && in_array( $card, $dismissed, true ) )
+		) {
+			return null;
+		}
+
+		$needs_ajax = in_array( $state, array( 'install', 'activate' ), true );
+
+		return array(
+			'state'        => $state,
+			'slug'         => $slug,
+			'plugin'       => $plugin,
+			'ajaxUrl'      => $needs_ajax ? admin_url( 'admin-ajax.php' ) : '',
+			'nonce'        => $needs_ajax ? wp_create_nonce( 'updates' ) : '',
+			'iconUrl'      => WHOLESALEX_URL . 'assets/img/upsell/wowshipping-icon.svg',
+			'dashboardUrl' => admin_url( 'admin.php?page=wtrs-dashboard' ),
+			'updateUrl'    => 'update' === $state ? self_admin_url( 'plugins.php?plugin_status=upgrade' ) : '',
+			'minVersions'  => array(
+				'free' => self::WOWSHIPPING_MIN_VERSION,
+				'pro'  => self::WOWSHIPPING_PRO_MIN_VERSION,
+			),
+			'builderUrl'   => admin_url( 'admin.php?page=wtrs-dashboard&wtrs_source=wholesalex#shipping-methods-add-general' ),
+			'installUrl'   => add_query_arg(
+				array(
+					's'    => $slug,
+					'tab'  => 'search',
+					'type' => 'term',
+				),
+				network_admin_url( 'plugin-install.php' )
+			),
+			'pricingUrl'   => 'https://www.wpxpo.com/product/wowshipping/pricing/?utm_source=db-wholesalex&utm_medium=user-role-shipping&utm_campaign=wowshipping-cross-sell',
+		);
+	}
+
+	/**
 	 * Get globally enabled gateways without checkout-specific availability checks.
 	 *
 	 * @return array Gateway IDs mapped to their display titles.
@@ -435,6 +586,7 @@ class WHOLESALEX_Role {
 	public static function get_role_fields() {
 		$payment_gateways    = self::get_enabled_payment_gateway_options();
 		$__shipping_sections = array();
+		$wtrs_compatible     = self::is_wowshipping_compatible();
 
 		$data_store         = WC_Data_Store::load( 'shipping-zone' );
 		$raw_zones          = $data_store->get_zones();
@@ -451,7 +603,7 @@ class WHOLESALEX_Role {
 			$method_types          = array();
 			$zone_wtrs_defaults    = array( '' );
 
-			foreach ( $zone_shipping_methods as $key => $method ) {
+			foreach ( $zone_shipping_methods as $method ) {
 				if ( $method->is_enabled() ) {
 					$method_instance_id                      = $method->get_instance_id();
 					$method_title                            = $method->get_title();
@@ -462,7 +614,7 @@ class WHOLESALEX_Role {
 						'name'  => $method_title,
 					);
 					$__shipping_method_options[ $zone_id . ':' . $method_instance_id ] = $zone_name . ' : ' . $method_title;
-					if ( 'wtrs_wc_method' === $method->id ) {
+					if ( $wtrs_compatible && 'wtrs_wc_method' === $method->id ) {
 						$zone_wtrs_defaults[] = strval( $method_instance_id );
 					}
 				}
@@ -502,7 +654,7 @@ class WHOLESALEX_Role {
 		$has_enabled_method    = false;
 		$rot_wtrs_defaults     = array( '' );
 
-		foreach ( $zone_shipping_methods as $key => $method ) {
+		foreach ( $zone_shipping_methods as $method ) {
 			if ( $method->is_enabled() ) {
 				$method_instance_id                      = $method->get_instance_id();
 				$method_title                            = $method->get_title();
@@ -514,7 +666,7 @@ class WHOLESALEX_Role {
 				);
 				$__shipping_method_options[ $zone_id . ':' . $method_instance_id ] = $zone_name . ' : ' . $method_title;
 				$has_enabled_method = true;
-				if ( 'wtrs_wc_method' === $method->id ) {
+				if ( $wtrs_compatible && 'wtrs_wc_method' === $method->id ) {
 					$rot_wtrs_defaults[] = strval( $method_instance_id );
 				}
 			}
@@ -727,7 +879,7 @@ class WHOLESALEX_Role {
 			}
 		}
 
-		foreach ( $__profile_gateways as $key => $value ) {
+		foreach ( $__profile_gateways as $value ) {
 			$__payment_methods[] = $value['value'];
 		}
 

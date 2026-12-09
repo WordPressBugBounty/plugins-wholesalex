@@ -134,7 +134,6 @@ class ImportExport {
 		if ( true !== User_Operation_Policy::authorize( 'read', get_current_user_id() ) ) {
 			return array();
 		}
-		$user_fields = array( 'ID', 'user_login', 'display_name', 'user_email', 'user_registered' );
 		// One indexed join on meta_key, as in WHOLESALEX_Users::get_wholesale_users(). The explicit
 		// OR relation keeps WP_User_Query's DISTINCT for users holding both keys.
 		$meta_query = array(
@@ -913,8 +912,7 @@ class ImportExport {
 							++$response['insert_count'];
 							++$response['process'];
 						}
-						$created[] = $user_id;
-						$user      = get_userdata( $user_id );
+						$user = get_userdata( $user_id );
 					}
 
 					if ( ! is_object( $user ) ) {
@@ -1154,7 +1152,7 @@ class ImportExport {
 		if ( $this->export_import_allowed() ) {
 			include_once WHOLESALEX_PATH . 'includes/import/class-wholesalex-role-csv-importer.php';
 			include_once WHOLESALEX_PATH . 'includes/import/class-wholesalex-role-csv-importer-controller.php';
-			$importer = new WHOLESALEX_Role_CSV_Importer_Controller();
+			new WHOLESALEX_Role_CSV_Importer_Controller();
 		}
 	}
 	/**
@@ -1167,7 +1165,7 @@ class ImportExport {
 		if ( $this->export_import_allowed() ) {
 			include_once WHOLESALEX_PATH . 'includes/import/class-wholesalex-dynamic-rule-csv-importer.php';
 			include_once WHOLESALEX_PATH . 'includes/import/class-wholesalex-dynamic-rule-csv-importer-controller.php';
-			$importer = new WHOLESALEX_Dynamic_Rule_CSV_Importer_Controller();
+			new WHOLESALEX_Dynamic_Rule_CSV_Importer_Controller();
 		}
 	}
 

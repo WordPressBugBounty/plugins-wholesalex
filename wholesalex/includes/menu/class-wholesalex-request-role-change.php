@@ -362,9 +362,8 @@ class WHOLESALEX_RequstRoleChange {
 	 * @since 2.0.14
 	 */
 	public function admin_handle_role_change_request( $server ) {
-		$post           = $server->get_params();
-		$search_query   = isset( $post['search'] ) ? sanitize_text_field( $post['search'] ) : '';
-		$items_per_page = isset( $post['itemsPerPage'] ) ? (int) $post['itemsPerPage'] : 10;
+		$post         = $server->get_params();
+		$search_query = isset( $post['search'] ) ? sanitize_text_field( $post['search'] ) : '';
 
 		$error = User_Operation_Policy::authorize( 'read', get_current_user_id(), 0 );
 		if ( is_wp_error( $error ) ) {

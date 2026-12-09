@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook is provided by WooCommerce.
 $wholesalex_user                 = get_user_by( 'login', $user_login );
-$wholesalex_updated_profile_data = implode( ', ', $updated_data );
+$wholesalex_updated_profile_data = implode( ', ', (array) $updated_data ); // Filterable list; a non-array must not be fatal.
 
 ?>
 

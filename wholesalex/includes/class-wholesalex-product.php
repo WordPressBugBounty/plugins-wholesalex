@@ -122,7 +122,7 @@ class WHOLESALEX_Product {
 				if ( $is_variable ) {
 					if ( $product->has_child() ) {
 						$childrens = $product->get_children();
-						foreach ( $childrens as $key => $child_id ) {
+						foreach ( $childrens as $child_id ) {
 							$discounts[ $child_id ] = self::project_role_prices( wholesalex()->get_single_product_discount( $child_id ) );
 						}
 					}
@@ -1534,7 +1534,7 @@ class WHOLESALEX_Product {
 				if ( $is_variable ) {
 					if ( $product->has_child() ) {
 						$childrens = $product->get_children();
-						foreach ( $childrens as $key => $child_id ) {
+						foreach ( $childrens as $child_id ) {
 							$discounts[ $child_id ] = self::project_role_prices( wholesalex()->get_single_product_discount( $child_id ) );
 						}
 					}
@@ -2000,7 +2000,7 @@ class WHOLESALEX_Product {
 				$product = wc_get_product( $product_id );
 				if ( $product->has_child() ) {
 					$childrens = $product->get_children();
-					foreach ( $childrens as $key => $child_id ) {
+					foreach ( $childrens as $child_id ) {
 						if ( isset( $this->rule_on_lists[ $child_id ] ) && is_array( $this->rule_on_lists[ $child_id ] ) ) {
 							foreach ( $this->rule_on_lists[ $child_id ] as $rule_on ) {
 								echo wp_kses_post( $rule_on );
@@ -2058,7 +2058,7 @@ class WHOLESALEX_Product {
 			// Single Products.
 			if ( $product->has_child() ) {
 				$childrens = $product->get_children();
-				foreach ( $childrens as $key => $child_id ) {
+				foreach ( $childrens as $child_id ) {
 					$__discounts = wholesalex()->get_single_product_discount( $child_id );
 					$status      = $this->wholesalex_rule_on( $__discounts, $child_id, 'Singles', $product_id );
 				}
@@ -2100,15 +2100,11 @@ class WHOLESALEX_Product {
 				$__parent_id     = $product->get_parent_id();
 				$__cat_ids       = wc_get_product_term_ids( 0 === $__parent_id ? $__product_id : $__parent_id, 'product_cat' );
 				$__regular_price = $product->get_regular_price();
-				$__for           = '';
-				$__src_id        = '';
 
 				if ( in_array( $discount['_rule_status'] ?? '', array( true, 1, '1', 'yes' ), true ) && isset( $discount['_product_filter'] ) ) {
 					switch ( $discount['_product_filter'] ) {
 						case 'all_products':
 							$__has_discount = true;
-							$__for          = 'all_products';
-							$__src_id       = -1;
 							break;
 						case 'products_in_list':
 							if ( ! isset( $discount['products_in_list'] ) ) {
@@ -2117,8 +2113,6 @@ class WHOLESALEX_Product {
 							foreach ( $discount['products_in_list'] as $list ) {
 								if ( (int) $__product_id === (int) $list['value'] ) {
 									$__has_discount = true;
-									$__for          = 'product';
-									$__src_id       = $__product_id;
 									break;
 								}
 							}
@@ -2135,8 +2129,6 @@ class WHOLESALEX_Product {
 							}
 							if ( $__flag ) {
 								$__has_discount = true;
-								$__for          = 'product';
-								$__src_id       = $__product_id;
 							}
 							break;
 						case 'cat_in_list':
@@ -2146,8 +2138,6 @@ class WHOLESALEX_Product {
 							foreach ( $discount['cat_in_list'] as $list ) {
 								if ( isset( $list['value'] ) && in_array( (int) $list['value'], $__cat_ids, true ) ) {
 									$__has_discount = true;
-									$__for          = 'cat';
-									$__src_id       = $list['value'];
 									break;
 								}
 							}
@@ -2166,8 +2156,6 @@ class WHOLESALEX_Product {
 							}
 							if ( $__flag ) {
 								$__has_discount = true;
-								$__for          = 'cat';
-								$__src_id       = isset( $__cat_ids[0] ) ? $__cat_ids[0] : '';
 							}
 							break;
 						case 'attribute_in_list':
@@ -2178,8 +2166,6 @@ class WHOLESALEX_Product {
 								foreach ( $discount['attribute_in_list'] as $list ) {
 									if ( isset( $list['value'] ) && (int) $__product_id === (int) $list['value'] ) {
 										$__has_discount = true;
-										$__for          = 'variation';
-										$__src_id       = $__product_id;
 										break;
 									}
 								}
@@ -2198,8 +2184,6 @@ class WHOLESALEX_Product {
 								}
 								if ( $__flag ) {
 									$__has_discount = true;
-									$__for          = 'variation';
-									$__src_id       = $__product_id;
 								}
 							}
 							break;
@@ -2220,8 +2204,6 @@ class WHOLESALEX_Product {
 								foreach ( $discount['brand_in_list'] as $list ) {
 									if ( isset( $list['value'] ) && in_array( (int) $list['value'], $__brand_term_ids, true ) ) {
 										$__has_discount = true;
-										$__for          = 'brand';
-										$__src_id       = $list['value'];
 										break;
 									}
 								}
@@ -2250,8 +2232,6 @@ class WHOLESALEX_Product {
 								}
 								if ( $__flag ) {
 									$__has_discount = true;
-									$__for          = 'brand';
-									$__src_id       = isset( $__brand_term_ids2[0] ) ? $__brand_term_ids2[0] : '';
 								}
 							}
 							break;
@@ -2278,8 +2258,6 @@ class WHOLESALEX_Product {
 							foreach ( $discount['att_in_list'] as $list ) {
 								if ( isset( $list['value'] ) && in_array( (int) $list['value'], $__product_att_ids, true ) ) {
 									$__has_discount = true;
-									$__for          = 'attribute';
-									$__src_id       = $list['value'];
 									break;
 								}
 							}
@@ -2313,8 +2291,6 @@ class WHOLESALEX_Product {
 							}
 							if ( $__flag ) {
 								$__has_discount = true;
-								$__for          = 'attribute';
-								$__src_id       = '';
 							}
 							break;
 					}
@@ -2398,7 +2374,7 @@ class WHOLESALEX_Product {
 				$product                = wc_get_product( $product_id );
 				if ( $product->has_child() ) {
 					$childrens = $product->get_children();
-					foreach ( $childrens as $key => $child_id ) {
+					foreach ( $childrens as $child_id ) {
 						if ( isset( $this->rule_on_lists[ $child_id ] ) ) {
 							$is_any_variation_apply = true;
 							break;
@@ -2417,7 +2393,7 @@ class WHOLESALEX_Product {
 				if ( count( $this->rule_on_lists[ $product_id ] ) > 3 ) {
 					$__count = 0;
 					if ( isset( $this->rule_on_lists[ $product_id ] ) && is_array( $this->rule_on_lists[ $product_id ] ) ) {
-						foreach ( $this->rule_on_lists[ $product_id ] as $key => $value ) {
+						foreach ( $this->rule_on_lists[ $product_id ] as $value ) {
 							echo wp_kses_post( $value );
 							++$__count;
 							if ( 3 === $__count ) {
@@ -2430,7 +2406,7 @@ class WHOLESALEX_Product {
 					<?php
 					$this->list_modal( $product_id );
 				} elseif ( isset( $this->rule_on_lists[ $product_id ] ) && is_array( $this->rule_on_lists[ $product_id ] ) ) {
-					foreach ( $this->rule_on_lists[ $product_id ] as $key => $value ) {
+					foreach ( $this->rule_on_lists[ $product_id ] as $value ) {
 						echo wp_kses_post( $value );
 					}
 				}

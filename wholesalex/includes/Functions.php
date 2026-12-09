@@ -1235,7 +1235,7 @@ class Functions {
 
 			$__roles        = wholesalex()->get_roles( 'store_mode_roles_option' );
 			$__roles_option = array();
-			foreach ( $__roles as $id => $role ) {
+			foreach ( $__roles as $role ) {
 				if ( $is_only_b2b && isset( $role['value'] ) && 'wholesalex_b2c_users' === $role['value'] ) {
 					continue;
 				}

@@ -500,7 +500,7 @@ class Dynamic_Rules_Condition_Engine {
 	 * @return bool
 	 */
 	public static function filter_empty_items( $item ) {
-		foreach ( $item as $key => $value ) {
+		foreach ( $item as $value ) {
 			if ( empty( $value ) ) {
 				return false;
 			}

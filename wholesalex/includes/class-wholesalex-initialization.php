@@ -97,6 +97,7 @@ class WholesaleX_Initialization {
 		require_once WHOLESALEX_PATH . 'includes/compatibility/woocommerce-bookings.php';
 		require_once WHOLESALEX_PATH . 'includes/compatibility/woo-product-bundles.php';
 		require_once WHOLESALEX_PATH . 'includes/compatibility/aeila_currency_switcher.php';
+		require_once WHOLESALEX_PATH . 'includes/admin/class-product-edit-price-guard.php';
 		require_once WHOLESALEX_PATH . 'includes/durbin/class-xpo.php';
 		require_once WHOLESALEX_PATH . 'includes/admin/notice/class-notice.php';
 		require_once WHOLESALEX_PATH . 'includes/class-wholesalex-common-utils.php';
@@ -142,6 +143,7 @@ class WholesaleX_Initialization {
 		new \WHOLESALEX\WHOLESALEX_RequstRoleChange();
 		new \WHOLESALEX\WHOLESALEX_Woocommerce_Bookings();
 		new \WHOLESALEX\WHOLESALEX_WooProduct_Bundles();
+		new \WHOLESALEX\Admin\Product_Edit_Price_Guard();
 		new \WHOLESALEX\Includes\Admin\Notice\Notice();
 
 		// AI tools (MCP): off until an administrator turns them on.

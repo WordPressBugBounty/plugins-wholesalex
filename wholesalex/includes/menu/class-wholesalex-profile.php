@@ -939,9 +939,7 @@ class WHOLESALEX_Profile {
 	public static function get_shipping_zones() {
 		$data_store           = WC_Data_Store::load( 'shipping-zone' );
 		$raw_zones            = $data_store->get_zones();
-		$zones                = array();
 		$__shipping_zones     = array();
-		$__shipping_methods   = array();
 		$__shipping_zones[''] = __( 'Choose Shipping Zone...', 'wholesalex' );
 		foreach ( $raw_zones as $raw_zone ) {
 			$zone                         = new WC_Shipping_Zone( $raw_zone );
@@ -965,7 +963,7 @@ class WHOLESALEX_Profile {
 
 		$__shipping_methods = array();
 
-		foreach ( $zone_shipping_methods as $key => $method ) {
+		foreach ( $zone_shipping_methods as $method ) {
 			if ( $method->is_enabled() ) {
 				$method_instance_id   = $method->get_instance_id();
 				$method_title         = $method->get_title();

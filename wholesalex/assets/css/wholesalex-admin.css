@@ -62,6 +62,16 @@ body.wholesalex_backend_body:not(.wsx-loaded) #wholesalex-react-root {
 	visibility: hidden;
 }
 
+.wsx-page-loading {
+	display: grid;
+	place-items: center;
+	padding-block: 42px;
+}
+
+.wsx-page-loading > .components-spinner {
+	margin: 0;
+}
+
 /* Keep design tokens inside WholesaleX mounts and controls on shared admin screens. */
 :where(
 	[id^="wholesalex"],
@@ -1180,21 +1190,13 @@ section.wholesalex-importer-done.success-popup-content {
 	height: 45px;
 	border-radius: 50%;
 	display: block;
-	stroke-width: 2;
 	margin: 10px;
-	stroke: var(--color-text-reverse);
-	stroke-miterlimit: 10;
+	fill: var(--color-text-reverse);
 	box-shadow: inset 0px 0px 0px var(--color-lime);
 	animation:
 		fillmessage 0.4s ease-in-out 0.4s forwards,
 		scalemessage 0.3s ease-in-out 0.9s both;
 	margin-right: 10px;
-}
-.wholesalex__check {
-	transform-origin: 50% 50%;
-	stroke-dasharray: 48;
-	stroke-dashoffset: 48;
-	animation: strokemessage 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
 }
 
 /* Tab Style */
@@ -2643,11 +2645,6 @@ select.wsx-select {
 }
 
 /* Keyframe Style */
-@keyframes strokemessage {
-	100% {
-		stroke-dashoffset: 0;
-	}
-}
 @keyframes fillmessage {
 	100% {
 		box-shadow: inset 0px 0px 0px 30px #7ac142;
@@ -3249,6 +3246,12 @@ select.wsx-select {
 }
 .dataviews-item-actions .wsx-data-views-action-label {
 	display: none;
+}
+[role="menuitem"]:not([aria-disabled="true"]) .wsx-data-views-delete-action {
+	color: #cc1818;
+}
+[role="menuitem"][data-active-item]:has(.wsx-data-views-delete-action):not([data-focus-visible]):not([aria-disabled="true"]) {
+	background-color: #fbecec;
 }
 #wholesalex-overview .dataviews-pagination .components-input-control__backdrop {
 	border: 1px solid var(--wp-components-color-gray-600, #949494) !important;

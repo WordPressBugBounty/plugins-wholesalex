@@ -22,6 +22,32 @@ require_once __DIR__ . '/class-promo-links.php';
  */
 class Notice {
 
+	/**
+	 * The migration notice ID and its WordPress user setting.
+	 */
+	private const DYNAMIC_RULES_NOTICE = 'wholesalex_dynamic_rules_jan20_notice';
+
+	/**
+	 * Previously used to dismiss the migration notice on the WholesaleX dashboard.
+	 */
+	private const PREVIOUS_DYNAMIC_RULES_NOTICE_SETTING = 'wholesalex_dynamic_rules_dashboard_notice';
+
+	/**
+	 * Start of the day after the announced discontinuation date, in the site's timezone.
+	 * Only the notice wording depends on it: Dynamic Rules keep working until a release removes them.
+	 */
+	private const DYNAMIC_RULES_DEADLINE_END = '2027-01-21 00:00:00';
+
+	/**
+	 * Check whether the announced discontinuation date has passed, so the notices stop naming it.
+	 *
+	 * @param int|null $now Unix timestamp to check; defaults to the current time.
+	 * @return bool
+	 */
+	public static function is_dynamic_rules_deadline_passed( $now = null ) {
+		$deadline_end = date_create_immutable( self::DYNAMIC_RULES_DEADLINE_END, wp_timezone() );
+		return $deadline_end && ( null === $now ? time() : (int) $now ) >= $deadline_end->getTimestamp();
+	}
 
 	/**
 	 * Campaigns showing on this request. Null until first worked out.
@@ -123,7 +149,7 @@ class Notice {
 
 	/** Return the first eligible dashboard hello bar, or null. */
 	public static function get_hellobar_config() {
-		if ( ! wholesalex()->is_wholesalex_page( wholesalex()->get_current_admin_page_slug() ) || ! current_user_can( 'manage_options' ) || ! apply_filters( 'wsx_show_upsell', apply_filters( 'wholesalex_show_upgrade_menu', true ) ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing Pro integrations use the wsx_show_upsell hook to hide licensed upsells.
+		if ( ! wholesalex()->is_wholesalex_page( wholesalex()->get_current_admin_page_slug() ) || ! current_user_can( 'manage_options' ) || ! self::upsells_enabled() ) {
 			return null;
 		}
 		try {
@@ -141,6 +167,15 @@ class Notice {
 			self::log_error( $e );
 		}
 		return null;
+	}
+
+	/**
+	 * Check the existing promotion visibility filters.
+	 *
+	 * @return bool
+	 */
+	public static function upsells_enabled() {
+		return (bool) apply_filters( 'wsx_show_upsell', apply_filters( 'wholesalex_show_upgrade_menu', true ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing Pro integrations use the wsx_show_upsell hook to hide licensed upsells.
 	}
 
 	/**
@@ -223,7 +258,69 @@ class Notice {
 	 * @return void
 	 */
 	public function admin_notices_callback() {
+		if ( $this->should_show_dynamic_rules_notice() ) {
+			$this->render_dynamic_rules_notice();
+		}
 		$this->wsx_dashboard_notice_callback();
+	}
+
+	/**
+	 * Check whether the administrator should see the migration notice on the WordPress Dashboard.
+	 * WholesaleX screens show their own migration guidance. The notice resolves itself once no
+	 * dynamic rule is active, because nothing is left to migrate.
+	 *
+	 * @return bool
+	 */
+	private function should_show_dynamic_rules_notice() {
+		$screen = get_current_screen();
+		return $screen
+			&& 'dashboard' === $screen->id
+			&& current_user_can( 'manage_options' )
+			&& $this->has_active_dynamic_rules()
+			&& '1' !== get_user_setting( self::DYNAMIC_RULES_NOTICE )
+			&& '1' !== get_user_setting( self::PREVIOUS_DYNAMIC_RULES_NOTICE_SETTING );
+	}
+
+	/**
+	 * Check whether at least one saved dynamic rule is active.
+	 *
+	 * @return bool
+	 */
+	private function has_active_dynamic_rules() {
+		foreach ( wholesalex()->get_dynamic_rules() as $rule ) {
+			if ( is_array( $rule ) && in_array( $rule['_rule_status'] ?? '', array( true, 1, '1', 'yes' ), true ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Render the warning using WordPress's standard admin notice markup.
+	 *
+	 * @return void
+	 */
+	private function render_dynamic_rules_notice() {
+		$deadline = self::is_dynamic_rules_deadline_passed()
+			? esc_html__( 'Dynamic Rules are deprecated and will be removed in an upcoming update.', 'wholesalex' )
+			: esc_html__( 'Dynamic Rules are deprecated and will be discontinued on January 20, 2027.', 'wholesalex' );
+		$heading  = '<strong>' . esc_html__( 'Important:', 'wholesalex' ) . ' <span class="wsx-dynamic-rules-deadline">' . $deadline . '</span></strong>';
+		$rules    = admin_url( 'admin.php?page=' . apply_filters( 'wholesalex_dynamic_rules_submenu_slug', 'wholesalex_dynamic_rules' ) . '#/dynamic-rules' );
+		$message  = sprintf(
+			/* translators: 1: link to the WholesaleX Dynamic Rules screen, 2: link to contact WholesaleX support. */
+			esc_html__( 'Open each active rule on the %1$s screen to see where to set it up now, then migrate it. If you need any help, please %2$s.', 'wholesalex' ),
+			'<a href="' . esc_url( $rules ) . '">' . esc_html__( 'Dynamic Rules', 'wholesalex' ) . '</a>',
+			'<a href="https://account.wpxpo.com/contact/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'contact our support team', 'wholesalex' ) . '</a>'
+		);
+		wp_admin_notice(
+			'<p>' . $heading . '</p><p>' . $message . '</p>',
+			array(
+				'id'             => self::DYNAMIC_RULES_NOTICE,
+				'type'           => 'warning',
+				'dismissible'    => true,
+				'paragraph_wrap' => false,
+			)
+		);
 	}
 
 	/**
@@ -258,6 +355,23 @@ class Notice {
 	 * @return void
 	 */
 	public function enqueue_assets() {
+		if ( $this->should_show_dynamic_rules_notice() ) {
+			wp_add_inline_style( 'common', '#' . self::DYNAMIC_RULES_NOTICE . ' .wsx-dynamic-rules-deadline { color: #b32d2e; }' );
+			wp_add_inline_script(
+				'common',
+				sprintf(
+					<<<'JS'
+					document.addEventListener( 'click', function( event ) {
+						const noticeId = %s;
+						if ( event.target.closest?.( '#' + noticeId + ' .notice-dismiss' ) ) {
+							window.setUserSetting( noticeId, '1' );
+						}
+					}, true );
+					JS,
+					wp_json_encode( self::DYNAMIC_RULES_NOTICE )
+				)
+			);
+		}
 		if ( $this->is_available_for_notice() ) {
 			foreach ( $this->get_active_campaigns() as $campaign ) {
 				$campaign->enqueue_assets();

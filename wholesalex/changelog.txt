@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 3.2.4 – 9 December 2026 =
+* Improvement: Added compatibility with WordPress 7.2.
+* Improvement: Added tooltips explaining the B2C and Guest user roles.
+* Improvement: Made Delete actions red in User Roles and Wholesale Pricing.
+* Improvement: Updated the WholesaleX logo and icons across the plugin, the block editor and the Migration Tool.
+* Fix: Stopped product Quick Edit from saving the wholesale price shown in the editor as the product price.
+* Fix: Prevented PHP errors in the WooCommerce email preview for WholesaleX emails.
+* Fix: Matched registration form dropdowns to the configured field size.
+* Fix: Removed the {y} placeholder, which BOGO cart messages do not support, from their help text.
+* Fix: Sized and centered the WholesaleX icon in the admin sidebar and centered page loading spinners.
+
 = 3.2.3 – 1 December 2026 =
 * Fix: Preserved legacy Confirm Password fields and their submissions in registration forms.
 * Fix: Removed duplicate minimum quantity notices from the cart.
@@ -42,10 +53,12 @@
 = 3.1.6 – 28 October 2026 =
 * Fix: Preserved WPC Composite Products and supported bundle parent/component prices during cart recalculation, while keeping wholesale discounts on standalone copies of the same products.
 * Fix: Accepted hyphenated custom registration field names supplied by the separate Pro add-on during form submission.
+* Fix: Rendered Pro subaccount details in the Customers account-type column instead of displaying HTML markup as text.
 * Fix: Cleared the previous record's editor state when opening a new pricing rule or switching records through browser navigation.
 * Fix: Prevented blank dashboard screens for routes containing trailing slashes or query parameters and kept navigation aligned with the WordPress admin page.
 * Fix: Prevented the Wholesale Pricing page header and action button from overflowing on mobile screens.
 * Fix: Passed the currency formatter to extension settings panels so price previews display correctly.
+* Update: Renamed the plugin to WholesaleX – Wholesale Pricing & B2B Solution and clarified Free/Pro features, reCAPTCHA data sharing and optional YouTube tutorial requests in the readme.
 
 = 3.1.5 – 22 October 2026 =
 * Security: Restricted public script settings to approved values and removed unsafe HTML rendering from generic admin tables.
@@ -56,6 +69,10 @@
 * Fix: Improved admin request errors, retry behavior and pricing previews.
 * Improvement: Moved premium enforcement and wallet interfaces into the separate Pro add-on while preserving saved Pro data.
 * Improvement: Removed unused code and assets, refreshed translations and dependency notices, and included matching readable source and build instructions.
+* Fix: Consistent CSV parsing and target authorization before customer writes.
+* Fix: Included promotion previews work without a Pro license.
+* Improvement: Matching source and build inputs are included in the release.
+* Improvement: Release commands rebuild before packaging; updated requirements and dependency notices.
 
 = 3.1.4 – 6 October 2026 =
 * New: Added an admin-bar preview for checking storefront pricing as a wholesale role.

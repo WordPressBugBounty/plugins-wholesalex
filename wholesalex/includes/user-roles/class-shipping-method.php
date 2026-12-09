@@ -52,7 +52,7 @@ class User_Roles_Shipping_Method {
 		$config = $this->get_current_role_config();
 		$hash   = md5( wp_json_encode( $config ) );
 
-		foreach ( $packages as $package_key => $package ) {
+		foreach ( array_keys( $packages ) as $package_key ) {
 			$packages[ $package_key ]['wholesalex_role_shipping_hash'] = $hash;
 		}
 

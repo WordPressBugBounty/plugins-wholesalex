@@ -661,15 +661,6 @@ class WHOLESALEX_Registration {
 			$product_redirect = remove_query_arg( array( 'wc_error', 'password-reset' ), $product_redirect );
 
 			if ( ! empty( $product_redirect ) ) {
-				$parsed_url          = wp_parse_url( $product_redirect );
-				$query_string        = isset( $parsed_url['query'] ) ? $parsed_url['query'] : '';
-				$redirect_url_prices = '';
-
-				if ( ! empty( $query_string ) ) {
-					parse_str( $query_string, $query_params );
-					$redirect_url_prices = isset( $query_params['redirect'] ) ? $query_params['redirect'] : '';
-				}
-
 				$redirect_url_view_prices = isset( $_GET['redirect'] ) && is_string( $_GET['redirect'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This read-only redirect hint is validated against the site's allowed hosts.
 				$redirect_url_view_prices = empty( $redirect_url_view_prices ) ? $product_redirect : $redirect_url_view_prices;
 

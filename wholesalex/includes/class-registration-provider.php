@@ -175,7 +175,7 @@ final class Registration_Provider {
 		if ( ! is_array( $result ) ) {
 			return self::unavailable();
 		}
-		foreach ( $empty as $bucket => $ignored ) {
+		foreach ( array_keys( $empty ) as $bucket ) {
 			if ( ! isset( $result[ $bucket ] ) || ! is_array( $result[ $bucket ] ) ) {
 				return self::unavailable();
 			}

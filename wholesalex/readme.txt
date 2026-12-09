@@ -2,9 +2,9 @@
 Contributors: wpxpo, anik4e, jakirhasan
 Tags: b2b, wholesale prices, wholesale pricing, woocommerce wholesale, woocommerce b2b
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,191 +12,131 @@ AI-assisted wholesale plugin for WooCommerce with wholesale pricing, B2B user ro
 
 == Description ==
 
-WholesaleX is an all-in-one [B2B and wholesale plugin](https://getwholesalex.com/) for WooCommerce with AI-assisted wholesale management through MCP integration. Set role-based wholesale prices, manage wholesale pricing and discounts, approve customers and restrict store and price access with less setup complexity. 
+[WholesaleX](https://getwholesalex.com/) is an all-in-one, AI-powered wholesale and B2B plugin for WooCommerce. Set role-based wholesale prices, create wholesale pricing and discount rules, manage B2B customers and control wholesale store access through flexible settings and AI-assisted MCP integration.
 
-Manage supported wholesale operations using natural language through compatible AI assistants.
+[Documentation](https://getwholesalex.com/docs/wholesalex/getting-started/) | [Support](https://wordpress.org/support/plugin/wholesalex/) | [WholesaleX Pro](https://getwholesalex.com/pricing)
 
-The Free features below do not require a Pro license and do not expire after a trial period or usage quota. Separate add-ons are identified below.
+The following free features require no Pro license and have no trial or usage limits.
 
-[Documentation](https://getwholesalex.com/docs/wholesalex/getting-started/) | [Support](https://wordpress.org/support/plugin/wholesalex/)
+= Wholesale Pricing Features =
 
-= AI-Assisted Wholesale Management with MCP — Free =
+* **Role-Based Wholesale Price** — Set a wholesale price per user role directly from the product editor.
+* **[Wholesale Pricing Rules](https://getwholesalex.com/features/wholesale-pricing/)** — Create wholesale pricing rules without changing regular prices for other customers.
+* **Customer-Based Pricing** — Set wholesale prices for guests, registered customers, B2B roles, specific roles or individual customers.
+* **Product-Based Pricing** — Apply wholesale pricing to all products, selected products, categories or variations, with exclusions.
+* **Wholesale Price Discount** — Set wholesale prices using percentage discounts, fixed amount discounts or fixed prices.
+* **Base Price Calculation** — Calculate wholesale prices from regular or sale prices.
+* **Wholesale Price Preview** — Preview pricing rules and role-based storefront prices.
+* **Pricing Rule Import/Export** — Import and export wholesale pricing rules.
 
-Manage wholesale pricing, discount rules, B2B user roles and wholesale settings using natural-language prompts. WholesaleX integrates with AI assistants like ChatGPT, Claude, Gemini and many more through Model Context Protocol (MCP).
+Tutorials may show Pro features.
 
-* **Wholesale Pricing and Discounts:** Create, update and manage wholesale price and discount rules.
-* **Wholesale User Roles:** Create and configure B2B customer roles.
-* **Wholesale Registration:** Add and manage wholesale registration fields for B2B user roles.
-* **Wholesale Data:** Retrieve wholesale pricing rules, product information and B2B user roles.
-* **Wholesale Settings:** Manage supported wholesale store configurations.
+https://www.youtube.com/watch?v=dOGgeYL_UQo&list=PLPidnGLSR4qf0-9IFsSF3Ip4xwTCAAr52&index=12&pp=iAQB
 
-Control AI permissions with four access levels: Off, Read Only, Read and Write and Full Access.
+= Dynamic Wholesale Discount Rules =
 
-WholesaleX MCP Tutorial (may show Free and Pro features):
+* **Product Discount** — Apply scheduled discounts to selected products and customers.
+* **Cart Discount** — Create wholesale discounts based on supported cart quantity, value or weight conditions.
+* **Buy X Get One Discounted** — Discount one item price when the required purchase quantity is met.
 
-https://www.youtube.com/watch?v=X6xKIR68mSw
+= Wholesale User Roles =
 
-MCP integration is available for free. Pro-specific operations require WholesaleX Pro.
+* **[B2B User Roles](https://getwholesalex.com/features/user-roles/)** — Create wholesale customer roles for distributors, retailers, VIP buyers and other B2B customers.
+* **Customer Approval** — Configure approval settings for each wholesale role.
+* **Payment & Shipping Methods** — Control available payment and shipping methods by user role.
+* **Wholesale Tax Settings** — Configure role-based tax display and exemptions.
+* **Automatic Role Migration** — Automatically migrate customers when they reach a spending threshold.
+* **User Role Import/Export** — Import and export wholesale user roles.
 
-Requires WordPress 6.9+, the official [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) and a compatible AI client.
+B2C and Guest user roles cannot be deleted or converted to B2B user roles.
+
+Tutorials may show Pro features.
+
+https://www.youtube.com/watch?v=L0tpx93zsOU&list=PLPidnGLSR4qf0-9IFsSF3Ip4xwTCAAr52&index=13&pp=iAQB
+
+= Wholesale Registration & Customer Management =
+
+* **[B2B Registration Form](https://getwholesalex.com/features/wholesale-registration-form/)** — Create wholesale registration and login forms with standard fields.
+* **Registration Fields** — Add, remove and reorder fields.
+* **Form Customization** — Customize form styling and display combined or separate forms using blocks or shortcodes.
+* **Wholesale Customer Approval** — Enable automatic approval, email confirmation or manual approval and configure login behavior.
+* **Email Templates** — Customize registration, verification, approval and rejection emails.
+* **Customer Management** — Manage B2B customer approvals and supported role changes.
+* **Customer Import/Export** — Import and export customer records using CSV files.
+* **reCAPTCHA** — Protect supported login and registration forms with Google reCAPTCHA v2/v3. It is disabled by default and requires keys.
+
+Tutorials may show Pro features.
+
+https://www.youtube.com/watch?v=TmwJHYZ6l9I&list=PLPidnGLSR4qf0-9IFsSF3Ip4xwTCAAr52&index=6&pp=iAQB
+
+= Private Wholesale Store & B2B Stock =
+
+* **Wholesale-only Store** — Create a wholesale-only store or a hybrid B2B+B2C store.
+* **[Private Store](https://getwholesalex.com/features/private-store/)** — Restrict guest access to store content and wholesale prices.
+* **Price Visibility** — Hide wholesale prices from guests and display login prompts.
+* **Login Redirect & URL Whitelist** — Redirect logged-out visitors and allow access to selected URLs.
+* **B2B Stock Management** — Maintain separate wholesale stock levels.
+* **Stock Visibility** — Display stock quantities, availability only or hide stock information.
+
+= Wholesale Analytics =
+
+* **Sales Overview** — Track B2B customers, orders, total sales, gross sales, net revenue and average order value.
+* **Wholesale Sales Statistics** — Compare wholesale sales trends across reporting periods.
+* **Top Customers** — Track customer purchase totals and roles.
+* **Orders & Registrations** — Monitor recent orders and pending wholesale registrations.
+
+= AI-Powered Wholesale Management with MCP =
+
+Manage wholesale pricing, wholesale discounts, B2B user roles and store settings using natural-language prompts through Model Context Protocol (MCP). Connect with ChatGPT, Claude, Gemini and other compatible AI assistants.
+
+* **Wholesale Pricing** — Create, update and manage wholesale price and discount rules.
+* **B2B User Roles** — Create and configure wholesale customer roles.
+* **Wholesale Registration** — Add and manage supported B2B registration fields.
+* **Wholesale Data** — Retrieve pricing rules, product information and B2B user roles.
+* **Wholesale Settings** — Manage supported store configurations.
+
+Tutorials may show Pro features.
+
+https://www.youtube.com/watch?v=ewphvz8v1X8&list=PLPidnGLSR4qf0-9IFsSF3Ip4xwTCAAr52&index=1&pp=iAQB
+
+MCP offers Off, Read Only, Read and Write, and Full Access as its four access levels. MCP integration is free. Pro-specific operations require WholesaleX Pro.
+
+MCP requires WordPress 6.9+, the [official MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) and a compatible AI client.
 
 [Learn how to connect WholesaleX MCP](https://getwholesalex.com/docs/wholesalex/wholesalex-ai-tools/).
 
-= Wholesale Pricing and Price Rules — Free =
-
-Set a wholesale price per role on product pages or create [WooCommerce wholesale pricing](https://getwholesalex.com/features/wholesale-pricing/) rules without changing regular prices for other customers.
-
-**Wholesale Pricing Targets**
-
-Target guests, registered customers, B2B roles, specific roles or individuals. Apply wholesale pricing to all products, selected products, categories or variations, with exclusions.
-
-**Wholesale Price and Discount Options**
-
-Choose wholesale pricing methods to set wholesale prices:
-
-* **Percentage Discount:** Reduce the base price by a percentage.
-* **Amount Discount:** Subtract a fixed amount from the base price.
-* **Fixed Price:** Set an exact product price.
-
-Calculate each wholesale price from the regular or sale price (General Settings). Optionally display a discount name on product pages. Schedule wholesale pricing rules with start/end dates, preview rules and role-based storefront prices and import/export pricing rules.
-
-= Dynamic Wholesale Discount Rules — Free =
-
-Create discount offers for selected customers and products:
-
-* **Product Discount:** Discount products; schedule offers.
-* **Cart Discount:** Use supported cart quantity, value or weight conditions.
-* **Buy X Get One Discounted:** Discount one item after the required quantity is bought.
-
-= Wholesale User Roles and Store Settings — Free =
-
-Create wholesale customer roles for distributors, retailers, VIP buyers and other B2B groups. For each role:
-
-* Set approval, payment and shipping methods.
-* Configure tax display and exemptions.
-* Automatically migrate customers at a spending threshold.
-* Import/export roles.
-
-B2C and Guest User roles cannot be deleted or converted to [B2B user roles](https://getwholesalex.com/features/user-roles/).
-
-= Registration Forms and Customer Management — Free =
-
-Create [registration and login forms](https://getwholesalex.com/features/wholesale-registration-form/) for WooCommerce wholesale customers with standard fields:
-
-* Add, remove or reorder fields; combine or separate forms.
-* Set automatic approval, email confirmation or manual approval, plus login behavior.
-* Use the registration block or shortcodes; customize form styling.
-* Edit registration, verification, approval and rejection emails in Email Templates.
-* Manage approvals in Customers and role changes enabled in General Settings.
-* Import/export customer CSV records in Customers.
-
-Enable reCAPTCHA v2/v3 on supported login and registration forms with the required keys. Disabled by default; see External services for data sharing.
-
-= Private Wholesale Store and B2B Stock — Free =
-
-Run a WooCommerce wholesale-only [private store](https://getwholesalex.com/features/private-store/) or a hybrid B2B+B2C store. Restrict guest access to content and wholesale prices, redirect logged-out visitors, allow selected URLs and show login prompts for protected prices.
-
-Manage separate B2B wholesale stock and display quantities, availability only or no stock information.
-
-= Wholesale Analytics and Sales Reports — Free =
-
-Track B2B performance in WholesaleX Analytics:
-
-* **Sales Overview:** B2B customers, orders, total/gross sales, net revenue and average order value.
-* **Sales Statistics:** Wholesale sales trends and comparisons with the previous reporting period.
-* **Top Customers:** Purchase totals and customer roles.
-* **Orders and Registrations:** Recent orders and pending registrations.
-
-= Optional Add-ons and Integrations =
-
-These separately installed add-ons are not included in WholesaleX Free.
-
-**WholesaleX Pro (Separate Paid Add-on)**
+**Unlock More Features with WholesaleX Pro**
 
 [WholesaleX Pro](https://getwholesalex.com/) requires Free and adds:
 
-* **Tiered Pricing and Tier Tables:** Quantity-based wholesale prices by product, category or customer profile.
-* **Advanced Pricing Restrictions:** Minimum/maximum quantities, quantity steps and order-value limits.
-* **Buy X Get Y:** Free products when purchase conditions are met.
-* **Advanced Targeting and Conditions:** Additional product selectors and lifetime order/spending conditions.
-* **Custom Registration Fields:** Additional field types and advanced conditions.
-* **Advanced Role Controls:** Product visibility, purchasing, checkout and other restrictions.
-* [Bulk Ordering](https://getwholesalex.com/features/wholesale-bulk-order-form/): Bulk order form and table.
-* [Request a Quote](https://getwholesalex.com/features/request-a-quote/): Quotes for selected products and customers.
-* [Conversations](https://getwholesalex.com/features/conversation/): Customer–administrator messages.
-* [Subaccounts](https://getwholesalex.com/features/subaccounts/): Team purchasing accounts.
-* [WholesaleX Wallet](https://getwholesalex.com/features/wallet/): Balances and wallet payments.
+* **Tiered Pricing:** Set quantity-based wholesale prices by product, category or customer profile and display tiered pricing tables.
+* **Order Quantity Restrictions:** Set minimum and maximum quantities and quantity steps.
+* **Order Value Restrictions:** Set minimum and maximum purchase values.
+* **Buy X Get Y:** Offer free products based on purchase conditions.
+* **Advanced Wholesale Pricing Conditions:** Unlock additional product selectors and lifetime order and spending conditions.
+* **Custom Registration Fields:** Add advanced field types and conditions.
+* **Advanced B2B Role Controls** Configure product visibility, purchasing, checkout and other restrictions.
+* [Bulk Ordering](https://getwholesalex.com/features/wholesale-bulk-order-form/): Enable bulk order forms and bulk order tables.
+* [Request a Quote](https://getwholesalex.com/features/request-a-quote/): Allow selected customers to request quotes for products.
+* [Wholesale Conversations](https://getwholesalex.com/features/conversation/): Enable customer–administrator messaging.
+* [B2B Subaccounts:](https://getwholesalex.com/features/subaccounts/): Create team purchasing accounts.
+* [WholesaleX Wallet](https://getwholesalex.com/features/wallet/): Manage customer balances and wallet payments.
+White Label: Customize plugin branding for client stores.
 * **White Label:** Client-store branding controls.
 * **Pro Email Templates:** Quote, subaccount, conversation and wallet notifications.
 
-If Pro is unavailable, Free retains saved Pro settings and rules without running those features. Free features work without Pro.
+If Pro is unavailable, WholesaleX retains saved Pro settings and rules without executing them. Free features remain functional.
 
-**Separate Free Companion Plugins**
+**Wholesale Marketplace Integrations**
 
 * [WholesaleX for Dokan](https://wordpress.org/plugins/multi-vendor-marketplace-b2b-for-wholesalex-dokan/): Wholesale integration for Dokan marketplaces.
 * [WholesaleX for WCFM](https://wordpress.org/plugins/wholesalex-wcfm-b2b-multivendor-marketplace/): Wholesale integration for WCFM marketplaces.
 
 Each needs its marketplace plugin; Pro features still require Pro.
 
-= Videos =
-
-WPGIZ review (may show Free and Pro features):
-
-[youtube https://www.youtube.com/watch?v=0NpWuk3EaeE]
-
-WholesaleX workflow overview (may show Pro features):
-
-[youtube https://www.youtube.com/watch?v=Zvfxpu8Gtd0]
-
-Step-by-step tutorial on how to set wholesale pricing rules and discounts in WholesaleX (may show Pro features):
-
-[Watch the wholesale pricing rules tutorial](https://youtu.be/dOGgeYL_UQo?si=WhjNAIQi4gr7TCrp)
-
-Step-by-step tutorial on how to create & configure B2B user roles in WholesaleX (may show Pro features):
-
-[Watch the B2B user roles tutorial](https://youtu.be/L0tpx93zsOU?si=XhjcPuHiK_5Dj5fw)
-
-= User Reviews =
-
-WordPress.org reviewers discuss wholesale pricing, B2B/B2C stores and support. Some reviews refer to Pro features, not Free.
-
-> Setting up wholesale pricing, user roles and dynamic discounts was incredibly simple.
-
-— [digitalagencyone](https://wordpress.org/support/topic/perfect-wholesale-solution-for-woocommerce/)
-
-> WholesaleX is a solid plugin that makes managing B2B and wholesale pricing on WooCommerce straightforward and efficient.
-
-— [Hussain Alhassan](https://wordpress.org/support/topic/great-b2b-plugin-for-managing-wholesale-pricing/)
-
-> My client had a unique set of requirements for her wholesale customers.
-
-— [SafetyNet-John](https://wordpress.org/support/topic/wholesalex-is-fantastic/)
-
-> role based visibility, pricing, and tax display all work well once configured.
-
-— [sembroekman](https://wordpress.org/support/topic/solid-plugin-and-support-that-actually-digs-into-technical-issues/)
-
-> WholesaleX is super user friendly plugin with an amazing UX. It has made my life easier.
-
-— [Vassos Hadjivassiliou](https://wordpress.org/support/topic/best-wholesale-plugin-ever-2/)
-
-[Read all WholesaleX reviews](https://wordpress.org/support/plugin/wholesalex/reviews/).
-
-= Author and translations =
-
-Developed by [WPXPO](https://www.wpxpo.com/). [Contribute on Bitbucket](https://bitbucket.org/wpstabon/wholesalex/src/release/).
-
-WholesaleX uses WordPress translation functions and the `wholesalex` text domain. Contribute translations at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/wholesalex/) or use translation tools such as Loco Translate. A multilingual compatibility integration is included for WPML.
-
 = Source code and build tools =
 
-Human-readable JavaScript/React and stylesheet source, dependency manifests and build tools are maintained in the [development repository](https://bitbucket.org/wpstabon/wholesalex/src/release/). Use the source revision corresponding to the plugin version you are rebuilding; the development branch may contain newer changes.
-
-In a separate development checkout, install the locked dependencies with `npm ci`, then run `npm run build`. This rebuilds production assets and creates a runtime-only plugin ZIP. See BUILDING.md in the repository for the build instructions. Production code uses WordPress-provided runtime libraries where available.
-
-= Licenses and attribution =
-
-WholesaleX is distributed under GPLv3. LICENSE.txt contains the plugin license and consolidated third-party license and attribution texts. Media ownership and licensing evidence is maintained in ASSET-PROVENANCE.json in the development repository.
+Readable JavaScript and stylesheet source, dependency manifests, and build tools are available in the [WholesaleX development repository](https://bitbucket.org/wpstabon/wholesalex/src/release/). Use the source revision that matches the plugin version. Run `npm ci` and `npm run build` in that checkout. See `BUILDING.md` in the repository for details.
 
 == External services ==
 
@@ -204,7 +144,7 @@ WholesaleX is distributed under GPLv3. LICENSE.txt contains the plugin license a
 * **[WPXPO YouTube tutorials](https://www.youtube.com/@wpxpo).** Opening an admin tutorial sends YouTube the video ID, IP, device details and origin and may set cookies. [Original Overview video](https://www.youtube.com/watch?v=ZbQLY21-cMA) | [Privacy](https://policies.google.com/privacy)
 * **AI assistants (MCP).** When you enable MCP and authorize an assistant, its provider can receive rule and product names, customer display names, settings, email templates and notification addresses. Your provider's privacy policy applies, including [Google's for Gemini](https://policies.google.com/privacy).
 * **AI app sign-in.** With MCP enabled, OAuth may fetch public app details before login or approval. The trusted app host receives the server IP, WordPress version and site URL. Privacy policies: [OpenAI](https://openai.com/policies/privacy-policy), [Anthropic](https://www.anthropic.com/legal/privacy), [Microsoft](https://privacy.microsoft.com/privacystatement), or the policy of a developer-added host.
-* **WordPress.org.** Installing an integration from Addons or the MCP Adapter from MCP Tools sends the plugin slug, server IP and WordPress request headers to retrieve the package. [Privacy](https://wordpress.org/about/privacy/)
+* **WordPress.org.** Installing an integration from Addons, the MCP Adapter from MCP Tools, or WowShipping from User Roles sends the plugin slug, server IP and WordPress request headers to retrieve the package. [Privacy](https://wordpress.org/about/privacy/)
 
 == Installation ==
 
@@ -305,61 +245,20 @@ Yes. WholesaleX provides four MCP access levels: Off, Read Only, Read and Write 
 
 == Changelog ==
 
+= 3.2.4 – 9 December 2026 =
+* Improvement: Added compatibility with WordPress 7.2.
+* Improvement: Added tooltips explaining the B2C and Guest user roles.
+* Improvement: Made Delete actions red in User Roles and Wholesale Pricing.
+* Improvement: Updated the WholesaleX logo and icons across the plugin, the block editor and the Migration Tool.
+* Fix: Stopped product Quick Edit from saving the wholesale price shown in the editor as the product price.
+* Fix: Prevented PHP errors in the WooCommerce email preview for WholesaleX emails.
+* Fix: Matched registration form dropdowns to the configured field size.
+* Fix: Removed the {y} placeholder, which BOGO cart messages do not support, from their help text.
+* Fix: Sized and centered the WholesaleX icon in the admin sidebar and centered page loading spinners.
+
 = 3.2.3 – 1 December 2026 =
-* Fix: Preserved legacy Confirm Password fields and their submissions in registration forms. 
+* Fix: Preserved legacy Confirm Password fields and their submissions in registration forms.
 * Fix: Removed duplicate minimum quantity notices from the cart.
 * Improvement: Clarified external service disclosures in the plugin readme.
 
-= 3.2.2 – 25 November 2026 =
-* New: Added a video tutorial to the MCP Tools page.
-* Improvement: Listed applicable wholesale pricing rules and their applied status in the editor preview.
-* Fix: Kept the wholesale pricing editor open after saving a new rule and showed progress while saving.
-
-= 3.2.1 – 22 November 2026 =
-* Fix: Restored registration form shortcode submissions when iubenda script blocking is enabled and displayed validation errors as plain text.
-* Fix: Corrected when product tier pricing controls appear and limited wholesale base and sale price editing to B2B roles.
-* Improvement: Sped up the Customers list and CSV export and reduced requests while typing in customer search.
-
-= 3.2.0 – 18 November 2026 =
-* New: AI assistant tools through the Model Context Protocol (MCP). Manage roles, wholesale pricing rules, dynamic rules and registration form fields from MCP clients, using the free MCP Adapter plugin. Off by default, administrators only, with an activity log.
-* New: AI tools can read and change WholesaleX settings, the email templates and, with Pro, the add-on settings, through the same checks as the Settings screen. This includes store mode, private store, registration approval, shop manager access and plugin data deletion. Email recipients stay read-only, and sites can lock other settings with the `wholesalex_mcp_read_only_settings` filter.
-* New: ChatGPT, Claude and Gemini can connect to the AI tools with a built-in OAuth sign-in, approved by an administrator on a consent screen. Connected apps are listed in WholesaleX > MCP Tools and can be disconnected at any time.
-* New: When asked about a Pro feature while Pro is inactive, the AI tools tell the assistant to link the WholesaleX pricing page; when asked for a feature that neither Free nor Pro includes, they tell it to link WPXPO custom development.
-* Dev: Shared services for wholesale pricing, dynamic rule, role and registration form writes, used by the admin screens and the AI tools.
-* Fix: Prevented a PHP warning when a Buy X Get One pricing rule is saved without a badge position.
-* Fix: Prevented a memory error on REST API requests signed in with an application password while the Pro subaccount add-on is active.
-
-= 3.1.9 – 10 November 2026 =
-* Fix: Enabled manual customer approval for accounts created through external registration forms or older registrations while preserving role and permission checks.
-* Fix: Restored missing WordPress role entries when saving existing WholesaleX roles.
-* Fix: Allowed authorized administrators to approve and update wholesale membership for administrator accounts while preserving administrator access.
-* Improvement: Added administrator-only diagnostics for unavailable wholesale roles and denied customer management actions.
-
-= 3.1.8 – 2 November 2026 =
-* Fix: Saved authorized WholesaleX role changes from user profiles, including administrators editing their own wholesale role.
-* Fix: Preserved manual profile role selections until purchase spending increases, while retaining automatic role migration and its configured thresholds.
-
-= 3.1.7 – 1 November 2026 =
-* Fix: Prevented recursive user checks with Yoast SEO that could cause HTTP 500 errors on REST API requests.
-* Fix: Enforced account approval restrictions after WooCommerce REST fallback authentication.
-* Fix: Improved accessibility of rule status toggles. 
-
-= 3.1.6 – 28 October 2026 =
-* Fix: Preserved WPC Composite Products and supported bundle parent/component prices during cart recalculation, while keeping wholesale discounts on standalone copies of the same products.
-* Fix: Accepted hyphenated custom registration field names supplied by the separate Pro add-on during form submission.
-* Fix: Cleared the previous record's editor state when opening a new pricing rule or switching records through browser navigation.
-* Fix: Prevented blank dashboard screens for routes containing trailing slashes or query parameters and kept navigation aligned with the WordPress admin page.
-* Fix: Prevented the Wholesale Pricing page header and action button from overflowing on mobile screens.
-* Fix: Passed the currency formatter to extension settings panels so price previews display correctly.
-
-= 3.1.5 – 22 October 2026 =
-* Security: Restricted public script settings to approved values and removed unsafe HTML rendering from generic admin tables.
-* Security: Strengthened rule ownership checks, bulk-operation authorization and private CSV import handling.
-* Security: Improved account confirmation, session revocation and reCAPTCHA verification.
-* Fix: Corrected discount eligibility, zero-price handling, BOGO allocation, usage limits and pricing-rule validation.
-* Fix: Improved CSV round trips, concurrent rule updates, customer stock restoration and multisite data retention.
-* Fix: Improved admin request errors, retry behavior and pricing previews.
-* Improvement: Moved premium enforcement and wallet interfaces into the separate Pro add-on while preserving saved Pro data.
-* Improvement: Removed unused code and assets, refreshed translations and dependency notices, and included matching readable source and build instructions.
-
-Older release history is also included in changelog.txt.
+[See changelog for all versions](https://plugins.svn.wordpress.org/wholesalex/trunk/changelog.txt).

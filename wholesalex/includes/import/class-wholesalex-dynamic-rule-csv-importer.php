@@ -1082,7 +1082,7 @@ class WHOLESALEX_Dynamic_Rule_CSV_Importer extends WHOLESALEX_Dynamic_Rule_Impor
 		$callbacks = array();
 
 		// Figure out the parse function for each column.
-		foreach ( $this->get_mapped_keys() as $index => $heading ) {
+		foreach ( $this->get_mapped_keys() as $heading ) {
 			$callback = 'wc_clean';
 
 			if ( isset( $data_formatting[ $heading ] ) ) {
@@ -1188,7 +1188,6 @@ class WHOLESALEX_Dynamic_Rule_CSV_Importer extends WHOLESALEX_Dynamic_Rule_Impor
 	 */
 	public function import() {
 		$this->start_time = time();
-		$index            = 0;
 
 		$update_existing = $this->params['update_existing'];
 

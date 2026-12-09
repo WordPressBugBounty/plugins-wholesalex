@@ -25,6 +25,58 @@ class WHOLESALEX_Email {
 		add_filter( 'woocommerce_email_classes', array( $this, 'wholesalex_add_email_classes' ) );
 
 		add_filter( 'woocommerce_email_actions', array( $this, 'wholesalex_add_email_actions' ) );
+
+		add_filter( 'woocommerce_prepare_email_for_preview', array( __CLASS__, 'prepare_email_for_preview' ) );
+	}
+
+	/**
+	 * Give WholesaleX emails sample data in the WooCommerce email preview.
+	 *
+	 * WooCommerce 9.6+ previews every email with a sample order only. WholesaleX
+	 * emails are about a user account and their templates look that user up, so
+	 * without this the preview shows PHP warnings, or a fatal error for the
+	 * profile update email. The admin viewing the preview stands in for the
+	 * user. Only the in-memory email object changes: nothing is saved or sent,
+	 * and real sends still set their own data in trigger().
+	 *
+	 * @param \WC_Email $email Email being previewed.
+	 * @return \WC_Email
+	 */
+	public static function prepare_email_for_preview( $email ) {
+		$preview_emails = array(
+			WholesaleX_New_User_Auto_Approved_Email::class,
+			WholesaleX_Admin_New_User_Notification_Email::class,
+			WholesaleX_New_User_Verification_Email::class,
+			WholesaleX_New_User_Pending_For_Approval_Email::class,
+			WholesaleX_Admin_New_User_Awating_Approval_Notification_Email::class,
+			WholesaleX_New_User_Approved_Email::class,
+			WholesaleX_New_User_Verified_Email::class,
+			WholesaleX_New_User_Rejected_Email::class,
+			WholesaleX_User_Profile_Update_Notification_Email::class,
+		);
+		if ( ! is_object( $email ) || ! in_array( get_class( $email ), $preview_emails, true ) ) {
+			return $email;
+		}
+
+		$user = wp_get_current_user();
+		if ( ! $user->exists() ) {
+			return $email;
+		}
+
+		$email->user_login = $user->user_login;
+		$email->user_email = $user->user_email;
+
+		if ( $email instanceof WholesaleX_New_User_Verification_Email ) {
+			// The real link carries the user's one-time confirmation code.
+			$email->confirmation_url = wc_get_page_permalink( 'myaccount' );
+		}
+
+		if ( $email instanceof WholesaleX_User_Profile_Update_Notification_Email ) {
+			// Same label the profile screen sends when an admin changes profile settings.
+			$email->updated_data = array( __( 'Profile Settings', 'wholesalex' ) );
+		}
+
+		return $email;
 	}
 
 	/**

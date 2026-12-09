@@ -247,7 +247,7 @@ class Rule_Min_Order_Qty {
 				if ( ! ( isset( WC()->cart ) && ! empty( WC()->cart ) ) ) {
 					return;
 				}
-				foreach ( WC()->cart->get_cart() as $key => $cart_item ) {
+				foreach ( WC()->cart->get_cart() as $cart_item ) {
 					if ( isset( $cart_item['free_product'] ) && $cart_item['free_product'] ) {
 						continue;
 					}

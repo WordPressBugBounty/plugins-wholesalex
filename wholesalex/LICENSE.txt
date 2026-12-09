@@ -672,3 +672,18 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+
+===== THIRD-PARTY-NOTICES.txt =====
+
+WholesaleX Third-Party Notices
+
+WholesaleX is distributed under GPLv3. Bundled third-party components retain
+their original licenses and copyright notices. The `emitted` directory within
+`third-party-licenses` retains copies of those notices under their SHA-256
+hashes. The release build adds their original text to `LICENSE.txt`.
+
+WooCommerce Date 4.3.0 declares GPL-3.0-or-later and has no separate license
+file in its published npm package. Its original package metadata and upstream
+provenance are retained in `third-party-licenses`. `LICENSE.txt` supplies the
+declared GPLv3 license text.

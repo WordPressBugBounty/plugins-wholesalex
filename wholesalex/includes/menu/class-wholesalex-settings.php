@@ -619,7 +619,6 @@ class Settings {
 									'default'     => '{product_title} (BOGO Discounts)',
 									'smart_tags'  => array(
 										'{x}'             => __( 'minimum product quantity to avail discounts', 'wholesalex' ),
-										'{y}'             => __( 'Free products quantity', 'wholesalex' ),
 										'{product_title}' => __( 'Product Title', 'wholesalex' ),
 									),
 								),

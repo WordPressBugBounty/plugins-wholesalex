@@ -259,7 +259,7 @@ class WHOLESALEX_Shortcodes {
 				'value' => '',
 			),
 		);
-		foreach ( $__roles as $id => $role ) {
+		foreach ( $__roles as $role ) {
 			if ( $is_only_b2b && isset( $role['value'] ) && 'wholesalex_b2c_users' === $role['value'] ) {
 				continue;
 			}

@@ -64,7 +64,7 @@ final class Admin_Resource_Repository {
 	 */
 	public function project( array $raw, $product_id ) {
 		$data = array();
-		foreach ( $this->rules( $product_id ) as $path => $values ) {
+		foreach ( array_keys( $this->rules( $product_id ) ) as $path ) {
 			$parts = explode( '.', $path );
 			if ( 2 === count( $parts ) ) {
 				if ( isset( $raw[ $parts[0] ] ) && is_array( $raw[ $parts[0] ] ) && array_key_exists( $parts[1], $raw[ $parts[0] ] ) ) {
